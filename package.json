@@ -1,0 +1,28 @@
+{
+  "name": "local-business-growth-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public business website, private admin portal and shared CRM API",
+  "workspaces": [
+    "server",
+    "client-public",
+    "client-admin"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,PUBLIC,ADMIN -c blue,green,magenta \"npm:dev:server\" \"npm:dev:public\" \"npm:dev:admin\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:public": "npm --workspace client-public run dev",
+    "dev:admin": "npm --workspace client-admin run dev",
+    "build": "npm --workspace client-public run build && npm --workspace client-admin run build",
+    "start": "npm --workspace server start",
+    "seed:admin": "npm --workspace server run seed:admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "vite": {
+      "rollup": "npm:@rollup/wasm-node@4.71.1"
+    }
+  }
+}
